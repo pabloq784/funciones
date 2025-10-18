@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones</title>
+</head>
+<body>
+    
+
+
+ <!-- 4 divs de colores -->
+  <div id="azul" style="width:200px; height:200px; background-color:blue; display:inline-block; margin:5px;"></div>
+  <div id="rojo" style="width:200px; height:200px; background-color:red; display:inline-block; margin:5px;"></div>
+  <div id="verde" style="width:200px; height:200px; background-color:green; display:inline-block; margin:5px;"></div>
+  <div id="amarillo" style="width:200px; height:200px; background-color:yellow; display:inline-block; margin:5px;"></div>
+
+  <hr>
+
+  <!-- Div para cambiar con teclas a, s, d -->
+  <div id="key" style="width:200px; height:200px; background-color:white; border:2px solid black; margin-top:10px;"></div>
+
+
+<script>
+
+    //  color negro al hacer click
+
+    const divs = ["azul", "rojo", "verde", "amarillo"];
+    divs.forEach(id => {
+      const elemento = document.getElementById(id);
+      elemento.addEventListener("click", function() {
+        elemento.style.backgroundColor = "black";
+      });
+    });
+
+    // 2. Variable global para guardar color según tecla
+
+    let color = ""; // variable global
+
+    //  color del div 'key'
+
+    const divKey = document.getElementById("key");
+
+    document.addEventListener("keydown", function(event) {
+      const tecla = event.key.toLowerCase();
+
+      if (tecla === "a") {
+        color = "pink";
+        divKey.style.backgroundColor = color;
+      } else if (tecla === "s") {
+        color = "orange";
+        divKey.style.backgroundColor = color;
+      } else if (tecla === "d") {
+        color = "skyblue";
+        divKey.style.backgroundColor = color;
+      }
+
+      // div con colores q, w, e
+
+      else if (tecla === "q") {
+        crearDiv("purple");
+      } else if (tecla === "w") {
+        crearDiv("gray");
+      } else if (tecla === "e") {
+        crearDiv("brown");
+      }
+    });
+
+    // Función para crear un nuevo div
+
+    function crearDiv(colorFondo) {
+      const nuevoDiv = document.createElement("div");
+      nuevoDiv.style.width = "200px";
+      nuevoDiv.style.height = "200px";
+      nuevoDiv.style.backgroundColor = colorFondo;
+      nuevoDiv.style.border = "2px solid black";
+      nuevoDiv.style.margin = "5px";
+      document.body.appendChild(nuevoDiv);
+    }
+
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
